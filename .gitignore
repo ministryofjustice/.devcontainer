@@ -8,3 +8,4 @@ env/
 *.sha256
 terraform.tfstate
 .github/path-filters/
+node_modules/

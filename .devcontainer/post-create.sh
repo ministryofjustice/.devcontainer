@@ -2,4 +2,4 @@
 
 uvx pre-commit install
 
-npm install --global @devcontainers/cli
+npm install

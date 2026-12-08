@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-05-07
+
+### Changed
+
+- Updated base image to `3.0.11-ubuntu26.04`
+- Added `NODE_USE_SYSTEM_CA=1` environment variable to consume MOJ root CA certificate
+
 ## [4.2.1] - 2026-05-07
 
 ### Fixed
