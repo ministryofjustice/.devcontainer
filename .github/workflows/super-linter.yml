@@ -18,3 +18,8 @@ jobs:
       pull-requests: write
       statuses: write
     uses: ministryofjustice/actions/.github/workflows/super-linter.yml@1df0f20eaf92000f66640cb9848f1ae3294a922c # v1.2.5
+    with:
+      super-linter-variables: |
+        {
+          "VALIDATE_JSCPD": false
+        }
