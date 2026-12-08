@@ -1,5 +1,6 @@
 {
   "formatter": {
     "indentStyle": "space"
-  }
+  },
+  "ignore": ["contrib/badge.svg"]
 }
