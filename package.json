@@ -1,7 +1,7 @@
 {
   "name": "devcontainer-community",
   "version": "1.0.0",
-  "description": "Developement Container Community",
+  "description": "Development Container Community",
   "homepage": "https://github.com/ministryofjustice/.devcontainer#readme",
   "bugs": {
     "url": "https://github.com/ministryofjustice/.devcontainer/issues"
