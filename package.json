@@ -10,7 +10,7 @@
     "type": "git",
     "url": "git+https://github.com/ministryofjustice/.devcontainer.git"
   },
-  "license": "ISC",
+  "license": "MIT",
   "author": "Ministry of Justice",
   "type": "commonjs",
   "main": "index.js",

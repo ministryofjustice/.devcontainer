@@ -62,7 +62,7 @@ Read the official Dev Containers documentation on [Visual Studio Code](https://c
 
 In the example above, the `name` parameter specifies the name of the development container, and the `image` parameter specifies the base image for the development container.
 
-The `ghcr.io/ministryofjustice/devcontainer-base` image is an extension of `mcr.microsoft.com/devcontainers/base:ubuntu-24.04`. The enhancements are documented in the [base image Dockerfile](https://github.com/ministryofjustice/.devcontainer/blob/main/images/base/Dockerfile).
+The latest `ghcr.io/ministryofjustice/devcontainer-base` image extends the [Dev Containers Ubuntu image](https://github.com/devcontainers/images/tree/main/src/base-ubuntu), currently using Ubuntu 26.04. The enhancements are documented in the [base image Dockerfile](https://github.com/ministryofjustice/.devcontainer/blob/main/images/base/Dockerfile).
 
 ## What are Features?
 
