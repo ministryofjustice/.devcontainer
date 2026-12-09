@@ -2,5 +2,7 @@
   "formatter": {
     "indentStyle": "space"
   },
-  "ignore": ["contrib/badge.svg"]
+  "files": {
+    "includes": ["**", "!contrib/badge.svg"]
+  }
 }
