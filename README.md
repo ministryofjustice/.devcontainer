@@ -15,6 +15,7 @@
   - [Container Structure Tests](#container-structure-tests)
   - [Google Cloud CLI](#google-cloud-cli)
   - [Kubernetes](#kubernetes)
+  - [prek](#prek)
   - [Static Analysis](#static-analysis)
   - [Terraform](#terraform)
 - [Creating a New Feature](#creating-a-new-feature)
@@ -111,6 +112,10 @@ The Kubernetes feature installs:
 - [helm](https://helm.sh/docs/intro/install/) - the package manager for Kubernetes
 
 - [ct](https://github.com/helm/chart-testing) - to lint and test Helm charts
+
+### prek
+
+The prek feature installs [`prek`](https://github.com/j178/prek), a fast, Rust-based alternative to pre-commit.
 
 ### Static Analysis
 

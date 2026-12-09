@@ -1,0 +1,15 @@
+{
+  "id": "prek",
+  "version": "1.0.0",
+  "name": "prek",
+  "documentationURL": "https://github.com/ministryofjustice/.devcontainer/tree/main/features/src/prek",
+  "description": "Installs prek, a fast pre-commit alternative",
+  "options": {
+    "prekVersion": {
+      "type": "string",
+      "description": "Version of prek to install",
+      "proposals": ["latest"],
+      "default": "latest"
+    }
+  }
+}
