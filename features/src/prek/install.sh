@@ -17,16 +17,16 @@ if [[ "${VERSION}" == "latest" ]]; then
 fi
 
 case "${ARCHITECTURE}" in
-  amd64)
-    PREK_ARCHITECTURE="x86_64"
-    ;;
-  arm64)
-    PREK_ARCHITECTURE="aarch64"
-    ;;
-  *)
-    echo "Unsupported architecture: ${ARCHITECTURE}" >&2
-    exit 1
-    ;;
+amd64)
+  PREK_ARCHITECTURE="x86_64"
+  ;;
+arm64)
+  PREK_ARCHITECTURE="aarch64"
+  ;;
+*)
+  echo "Unsupported architecture: ${ARCHITECTURE}" >&2
+  exit 1
+  ;;
 esac
 
 ARCHIVE="prek-${PREK_ARCHITECTURE}-unknown-linux-gnu.tar.gz"
