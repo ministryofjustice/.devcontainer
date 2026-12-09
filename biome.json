@@ -1,0 +1,8 @@
+{
+  "formatter": {
+    "indentStyle": "space"
+  },
+  "files": {
+    "includes": ["**", "!contrib/badge.svg"]
+  }
+}

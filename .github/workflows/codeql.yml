@@ -1,0 +1,21 @@
+---
+name: CodeQL
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  codeql:
+    name: CodeQL
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: ministryofjustice/actions/.github/workflows/codeql.yml@1df0f20eaf92000f66640cb9848f1ae3294a922c # v1.2.5
