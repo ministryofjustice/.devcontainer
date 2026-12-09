@@ -162,7 +162,7 @@ jobs:
 
       - name: Install Dependencies
         id: install_dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build Image
         id: build_image
@@ -254,7 +254,7 @@ jobs:
 
       - name: Install Dependencies
         id: install_dependencies
-        run: npm install
+        run: npm ci
 
       - name: Publish
         id: publish
