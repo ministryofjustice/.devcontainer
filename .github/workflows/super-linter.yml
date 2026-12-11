@@ -17,7 +17,7 @@ jobs:
       packages: read
       pull-requests: write
       statuses: write
-    uses: ministryofjustice/actions/.github/workflows/super-linter.yml@1df0f20eaf92000f66640cb9848f1ae3294a922c # v1.2.5
+    uses: ministryofjustice/actions/.github/workflows/super-linter.yml@2417be0c091cbedf0e4362b5dcef98e16a33e2b6 # v1.3.0
     with:
       super-linter-variables: |
         {
