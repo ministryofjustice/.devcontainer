@@ -9,3 +9,7 @@ env/
 terraform.tfstate
 .github/path-filters/
 node_modules/
+
+
+# APM dependencies
+apm_modules/
