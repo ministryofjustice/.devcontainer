@@ -2,6 +2,16 @@
 version: 2
 
 updates:
+  - package-ecosystem: "apm"
+    commit-message:
+      include: "scope"
+      prefix: ":dependabot: apm"
+    cooldown:
+      default-days: 7
+    directory: "/"
+    open-pull-requests-limit: 15
+    schedule:
+      interval: "daily"
   - package-ecosystem: "devcontainers"
     commit-message:
       include: "scope"
@@ -11,6 +21,17 @@ updates:
       exclude:
         - "ghcr.io/ministryofjustice/devcontainer-feature/*"
     directory: "/"
+    open-pull-requests-limit: 15
+    schedule:
+      interval: "daily"
+  - package-ecosystem: "docker"
+    commit-message:
+      include: "scope"
+      prefix: ":dependabot: docker"
+    cooldown:
+      default-days: 7
+    directories:
+      - "images/base"
     open-pull-requests-limit: 15
     schedule:
       interval: "daily"
