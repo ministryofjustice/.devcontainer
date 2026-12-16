@@ -19,6 +19,7 @@ workflows:
         - 'docker/build-push-action@v7.4.0'
         - 'docker/login-action@v4.8.0'
         - 'dorny/paths-filter@v4.0.3'
+    '.github/workflows/github-actions-lockfile-verification.yml': []
     '.github/workflows/openssf-scorecard.yml': []
     '.github/workflows/super-linter.yml': []
     '.github/workflows/zizmor.yml': []
