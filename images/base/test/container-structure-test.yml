@@ -21,6 +21,11 @@ commandTests:
     command: "pip"
     args: ["--version"]
 
+  - name: "mise"
+    command: "mise"
+    args: ["version"]
+    expectedOutput: ["mise version"]
+
 fileExistenceTests:
   - name: "moj-root.crt"
     path: "/usr/local/share/ca-certificates/moj-root.crt"
