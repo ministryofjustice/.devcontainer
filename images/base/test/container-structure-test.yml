@@ -49,7 +49,7 @@ commandTests:
     expectedOutput:
       - 'paranoid\s+\["provenance"\]'
       - 'provenance_api_failures_fatal\s+true'
-      - 'minimum_release_age\s+"3d"'
+      - 'minimum_release_age\s+"7d"'
     excludedOutput:
       - 'lockfile\s+'
 
