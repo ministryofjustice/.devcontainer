@@ -1,6 +1,24 @@
 ---
 schemaVersion: 2.0.0
 
+metadataTest:
+  envVars:
+    - key: "DEVCONTAINER_VERSION"
+      value: "^.+$"
+      isRegex: true
+    - key: "DEVCONTAINER_REVISION"
+      value: "^.+$"
+      isRegex: true
+  labels:
+    - key: "org.opencontainers.image.version"
+      value: "^.+$"
+      isRegex: true
+    - key: "org.opencontainers.image.revision"
+      value: "^.+$"
+      isRegex: true
+    - key: "devcontainer.metadata"
+      value: '[{"remoteUser":"vscode"},{"postAttachCommand":"/usr/local/bin/devcontainer-image-check"}]'
+
 commandTests:
   - name: "vscode user"
     command: "id"
@@ -26,6 +44,14 @@ commandTests:
     args: ["version"]
 
 fileExistenceTests:
+  - name: "devcontainer-image-check"
+    path: "/usr/local/bin/devcontainer-image-check"
+    shouldExist: true
+    permissions: "-rwxr-xr-x" # 0755
+    uid: 65534
+    gid: 65534
+    isExecutableBy: "any"
+
   - name: "moj-root.crt"
     path: "/usr/local/share/ca-certificates/moj-root.crt"
     shouldExist: true
