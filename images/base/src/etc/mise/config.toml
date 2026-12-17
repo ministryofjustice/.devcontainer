@@ -1,5 +1,4 @@
 [settings]
 paranoid = ["provenance"]
 provenance_api_failures_fatal = true
-minimum_release_age = "3d"
-lockfile = false
+minimum_release_age = "7d"

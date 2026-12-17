@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Configure mise for root during feature installation, with provenance checks, a three-day minimum release age and no lockfiles.
+- Set system-wide mise defaults for provenance checks and a three-day minimum release age. Projects control their own lockfiles.
 
 ## [5.3.0] - 2026-12-17
 

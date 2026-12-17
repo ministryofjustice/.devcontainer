@@ -43,14 +43,15 @@ commandTests:
     command: "mise"
     args: ["version"]
 
-  - name: "mise settings for root"
-    command: "mise"
-    args: ["settings", "ls"]
+  - name: "mise system settings visible to vscode"
+    command: "runuser"
+    args: ["-u", "vscode", "--", "mise", "settings", "ls"]
     expectedOutput:
       - 'paranoid\s+\["provenance"\]'
       - 'provenance_api_failures_fatal\s+true'
       - 'minimum_release_age\s+"3d"'
-      - 'lockfile\s+false'
+    excludedOutput:
+      - 'lockfile\s+'
 
 fileExistenceTests:
   - name: "devcontainer-image-check"

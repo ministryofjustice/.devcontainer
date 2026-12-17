@@ -6,7 +6,7 @@ feature_dir="$(cd "$(dirname "$0")" && pwd)"
 
 # Keep the feature config for reference, and select it only during this install.
 export MISE_CONFIG_DIR=/root/.config/mise MISE_ENV=terraform
-install --mode=0644 "$feature_dir/mise.toml" "$MISE_CONFIG_DIR/config.terraform.toml"
+install -D --mode=0644 "$feature_dir/mise.toml" "$MISE_CONFIG_DIR/config.terraform.toml"
 
 # Keep mise's installs, cache and state in a disposable home.
 work_dir="$(mktemp -d)"

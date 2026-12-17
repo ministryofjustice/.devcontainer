@@ -25,6 +25,7 @@ ENV NODE_USE_SYSTEM_CA=1 \
     DEVCONTAINER_REVISION="${REVISION}"
 
 COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
+COPY --chown=root:root src/etc/mise/config.toml /etc/mise/config.toml
 COPY --chown=root:root --chmod=0644 src/usr/local/share/ca-certificates/moj-root.crt /usr/local/share/ca-certificates/moj-root.crt
 COPY --chown=nobody:nobody --chmod=0755 src/usr/local/bin/devcontainer-image-check /usr/local/bin/devcontainer-image-check
 COPY --chown=nobody:nobody --chmod=0755 src/usr/local/bin/devcontainer-utils /usr/local/bin/devcontainer-utils
@@ -63,8 +64,6 @@ install --directory --owner=vscode --group=vscode /home/vscode/.devcontainer/pro
 
 install --directory --owner=vscode --group=vscode /home/vscode/.dotfiles
 EOF
-
-COPY --chown=root:root --chmod=0644 src/root/.config/mise/config.toml /root/.config/mise/config.toml
 
 ONBUILD RUN <<EOF
 apt-get update --yes
