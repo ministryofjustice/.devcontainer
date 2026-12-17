@@ -19,13 +19,9 @@ repos:
     hooks:
       - id: zizmor
 
-  - repo: local
+  - repo: https://github.com/ministryofjustice/pre-commit
+    rev: aa649f952c7ee78b97fb3862c188a9ab2a624f95  # frozen: v1.0.0
     hooks:
-      - id: actions-lock
-        name: Verify GitHub Actions lockfile
-        entry: gh actions-lock --verify
-        language: system
-        pass_filenames: false
-        always_run: true
+      - id: actions-lock-fix
 
 exclude: .devcontainer/devcontainer-lock.json

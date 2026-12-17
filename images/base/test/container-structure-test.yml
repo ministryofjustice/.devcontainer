@@ -1,6 +1,22 @@
 ---
 schemaVersion: 2.0.0
 
+metadataTest:
+  envVars:
+    - key: "DEVCONTAINER_VERSION"
+      value: "^.+$"
+      isRegex: true
+    - key: "DEVCONTAINER_REVISION"
+      value: "^.+$"
+      isRegex: true
+  labels:
+    - key: "org.opencontainers.image.version"
+      value: "^.+$"
+      isRegex: true
+    - key: "org.opencontainers.image.revision"
+      value: "^.+$"
+      isRegex: true
+
 commandTests:
   - name: "vscode user"
     command: "id"

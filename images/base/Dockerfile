@@ -4,15 +4,22 @@
 
 FROM mcr.microsoft.com/devcontainers/base:3.0.11-ubuntu26.04@sha256:32f08d689904c6de7967f9a80b0ae9abc9411aeafbac420ca0adfd10297ac9cf
 
+ARG VERSION="latest" \
+    REVISION="latest"
+
 LABEL org.opencontainers.image.vendor="Ministry of Justice" \
-      org.opencontainers.image.authors="Dev Container Community" \
-      org.opencontainers.image.title="Base Image" \
-      org.opencontainers.image.description="Extension of Microsoft's image" \
-      org.opencontainers.image.url="https://github.com/ministryofjustice/.devcontainer/images/base"
+      org.opencontainers.image.authors="Developer Experience" \
+      org.opencontainers.image.title="Base" \
+      org.opencontainers.image.description="Extension of Microsoft's image https://github.com/devcontainers/images/tree/main/src/base-ubuntu" \
+      org.opencontainers.image.url="https://github.com/ministryofjustice/.devcontainer/images/base" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}"
 
 SHELL ["/bin/bash", "-e", "-u", "-o", "pipefail", "-c"]
 
-ENV NODE_USE_SYSTEM_CA=1
+ENV NODE_USE_SYSTEM_CA=1 \
+    DEVCONTAINER_VERSION="${VERSION}" \
+    DEVCONTAINER_REVISION="${REVISION}"
 
 COPY --chown=root:root --chmod=0644 src/usr/local/share/ca-certificates/moj-root.crt /usr/local/share/ca-certificates/moj-root.crt
 COPY --chown=nobody:nobody --chmod=0755 src/usr/local/bin/devcontainer-utils /usr/local/bin/devcontainer-utils
