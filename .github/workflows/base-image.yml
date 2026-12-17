@@ -197,6 +197,7 @@ jobs:
           echo "version=${version}" >>"${GITHUB_OUTPUT}"
 
       - name: Publish Image
+        id: publish
         uses: docker/build-push-action@v7.4.0
         with:
           file: images/base/Dockerfile
@@ -209,3 +210,15 @@ jobs:
           tags: |
             ghcr.io/ministryofjustice/devcontainer-base:${{ steps.prepare_environment.outputs.version }}
             ghcr.io/ministryofjustice/devcontainer-base:latest
+
+      - name: Release Notification
+        if: steps.publish.outcome == 'success'
+        id: slack_release_notification
+        uses: slackapi/slack-github-action@v4.1.0
+        with:
+          webhook-type: webhook-trigger
+          webhook: ${{ secrets.IMAGE_RELEASE_WEBHOOK_URL }}
+          payload: |
+            {
+              "version": "${{ steps.prepare_environment.outputs.version }}"
+            }
