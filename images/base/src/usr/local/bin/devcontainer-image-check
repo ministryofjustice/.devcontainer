@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+set -o pipefail
+
+if [[ -z "${DEVCONTAINER_VERSION:-}" ]]; then
+  echo "[WARN] Cannot check the development container image version: DEVCONTAINER_VERSION is not set." >&2
+  exit 0
+fi
+
+if ! latest_version=$(curl --fail --silent --show-error --location --connect-timeout 3 --max-time 10 \
+  https://raw.githubusercontent.com/ministryofjustice/.devcontainer/main/images/base/config.json |
+  jq --exit-status --raw-output '.version | select(type == "string" and length > 0)'); then
+  echo "[WARN] Cannot check the development container image version against the version on GitHub." >&2
+  exit 0
+fi
+
+if [[ "${DEVCONTAINER_VERSION}" != "${latest_version}" ]]; then
+  echo "[WARN] Development container base image version ${DEVCONTAINER_VERSION} differs from the version on main (${latest_version}). Please pull the latest image and rebuild the development container." >&2
+fi

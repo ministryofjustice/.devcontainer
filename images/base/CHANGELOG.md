@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-17
+
+### Added
+
+- Check the base image version against the version on GitHub when attaching to a development container
+
 ## [5.1.0] - 2026-12-17
 
 - Added `DEVCONTAINER_VERSION` and `DEVCONTAINER_REVISION` environment variables

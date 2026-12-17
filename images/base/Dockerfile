@@ -13,7 +13,8 @@ LABEL org.opencontainers.image.vendor="Ministry of Justice" \
       org.opencontainers.image.description="Extension of Microsoft's image https://github.com/devcontainers/images/tree/main/src/base-ubuntu" \
       org.opencontainers.image.url="https://github.com/ministryofjustice/.devcontainer/images/base" \
       org.opencontainers.image.version="${VERSION}" \
-      org.opencontainers.image.revision="${REVISION}"
+      org.opencontainers.image.revision="${REVISION}" \
+      devcontainer.metadata='[{"remoteUser":"vscode"},{"postAttachCommand":"/usr/local/bin/devcontainer-image-check"}]'
 
 SHELL ["/bin/bash", "-e", "-u", "-o", "pipefail", "-c"]
 
@@ -22,6 +23,7 @@ ENV NODE_USE_SYSTEM_CA=1 \
     DEVCONTAINER_REVISION="${REVISION}"
 
 COPY --chown=root:root --chmod=0644 src/usr/local/share/ca-certificates/moj-root.crt /usr/local/share/ca-certificates/moj-root.crt
+COPY --chown=nobody:nobody --chmod=0755 src/usr/local/bin/devcontainer-image-check /usr/local/bin/devcontainer-image-check
 COPY --chown=nobody:nobody --chmod=0755 src/usr/local/bin/devcontainer-utils /usr/local/bin/devcontainer-utils
 COPY --chown=nobody:nobody --chmod=0444 src/usr/local/etc/vscode-dev-containers/first-run-notice.txt /usr/local/etc/vscode-dev-containers/first-run-notice.txt
 COPY --chown=vscode:vscode --chmod=0755 src/home/vscode/.zshrc.snippet /home/vscode/.zshrc.snippet
@@ -36,6 +38,8 @@ apt-get update --yes
 apt-get upgrade --yes
 
 apt-get install --yes \
+  curl \
+  jq \
   python3-pip
 
 apt-get clean --yes
