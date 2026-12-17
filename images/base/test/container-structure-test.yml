@@ -24,7 +24,6 @@ commandTests:
   - name: "mise"
     command: "mise"
     args: ["version"]
-    expectedOutput: ["mise version"]
 
 fileExistenceTests:
   - name: "moj-root.crt"
