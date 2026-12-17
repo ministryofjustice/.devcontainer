@@ -64,6 +64,7 @@ install --directory --owner=vscode --group=vscode /home/vscode/.devcontainer/pro
 install --directory --owner=vscode --group=vscode /home/vscode/.dotfiles
 EOF
 
+COPY --chown=root:root --chmod=0644 src/root/.config/mise/config.toml /root/.config/mise/config.toml
 
 ONBUILD RUN <<EOF
 apt-get update --yes

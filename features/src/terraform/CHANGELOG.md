@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Install Terraform, terraform-docs and TFLint with mise and Aqua. Requires the MoJ base image 5.3.0 or later.
+- Keep the feature's tool definitions in `/root/.config/mise/config.terraform.toml`. Only the Terraform installer selects this mise environment.
+- By default, select the latest release at least three days old where release dates are available. Exact version overrides bypass this delay.
+
 ## [1.3.0] - 2026-05-06
 
 - Added [terraform-docs](https://terraform-docs.io/)

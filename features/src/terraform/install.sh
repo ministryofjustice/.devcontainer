@@ -1,14 +1,25 @@
 #!/usr/bin/env bash
 
-# shellcheck source=/dev/null
-# file not accessible until being built
-source /usr/local/bin/devcontainer-utils
+set -euo pipefail
 
-logger "info" "Installing Terraform CLI (version: ${TERRAFORMCLIVERSION})"
-bash "$(dirname "${0}")"/install-terraform-cli.sh
+feature_dir="$(cd "$(dirname "$0")" && pwd)"
 
-logger "info" "Installing terraform-docs (version: ${TERRAFORMDOCSVERSION})"
-bash "$(dirname "${0}")"/install-terraform-docs.sh
+# Keep the feature config for reference, and select it only during this install.
+export MISE_CONFIG_DIR=/root/.config/mise MISE_ENV=terraform
+install --mode=0644 "$feature_dir/mise.toml" "$MISE_CONFIG_DIR/config.terraform.toml"
 
-logger "info" "Installing tflint (version: ${TFLINTVERSION})"
-bash "$(dirname "${0}")"/install-tflint.sh
+# Keep mise's installs, cache and state in a disposable home.
+work_dir="$(mktemp -d)"
+trap 'rm --recursive --force "$work_dir"' EXIT
+export HOME="$work_dir"
+cd "$work_dir"
+
+mise install
+install --mode=0755 "$(mise which terraform)" "$(mise which terraform-docs)" "$(mise which tflint)" /usr/local/bin/
+
+if [[ "${INSTALLTERRAFORMWRAPPER:-true}" == "true" ]]; then
+  mv /usr/local/bin/terraform /usr/local/bin/terraform-bin
+  install --mode=0755 "$feature_dir/src/usr/local/bin/terraform" /usr/local/bin/terraform
+fi
+
+install --owner=vscode --group=vscode --mode=775 "$feature_dir/src/home/vscode/.devcontainer/featurerc.d/terraform-cli.sh" /home/vscode/.devcontainer/featurerc.d/terraform-cli.sh

@@ -43,6 +43,15 @@ commandTests:
     command: "mise"
     args: ["version"]
 
+  - name: "mise settings for root"
+    command: "mise"
+    args: ["settings", "ls"]
+    expectedOutput:
+      - 'paranoid\s+\["provenance"\]'
+      - 'provenance_api_failures_fatal\s+true'
+      - 'minimum_release_age\s+"3d"'
+      - 'lockfile\s+false'
+
 fileExistenceTests:
   - name: "devcontainer-image-check"
     path: "/usr/local/bin/devcontainer-image-check"
