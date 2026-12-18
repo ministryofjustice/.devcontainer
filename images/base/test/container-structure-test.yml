@@ -39,6 +39,20 @@ commandTests:
     command: "pip"
     args: ["--version"]
 
+  - name: "mise"
+    command: "mise"
+    args: ["version"]
+
+  - name: "mise system settings visible to vscode"
+    command: "runuser"
+    args: ["-u", "vscode", "--", "mise", "settings", "ls"]
+    expectedOutput:
+      - 'paranoid\s+\["provenance"\]'
+      - 'provenance_api_failures_fatal\s+true'
+      - 'minimum_release_age\s+"7d"'
+    excludedOutput:
+      - 'lockfile\s+'
+
 fileExistenceTests:
   - name: "devcontainer-image-check"
     path: "/usr/local/bin/devcontainer-image-check"

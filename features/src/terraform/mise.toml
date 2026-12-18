@@ -1,0 +1,4 @@
+[tools]
+"aqua:hashicorp/terraform" = "{{ get_env(name='TERRAFORMCLIVERSION', default='latest') }}"
+"aqua:terraform-docs/terraform-docs" = "{{ get_env(name='TERRAFORMDOCSVERSION', default='latest') }}"
+"aqua:terraform-linters/tflint" = "{{ get_env(name='TFLINTVERSION', default='latest') }}"
