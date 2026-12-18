@@ -13,4 +13,4 @@ jobs:
     name: GitHub Actions Lockfile Verification
     permissions:
       contents: read
-    uses: ministryofjustice/actions/.github/workflows/github-actions-lockfile-verification.yml@2417be0c091cbedf0e4362b5dcef98e16a33e2b6 # v1.3.0
+    uses: ministryofjustice/actions/.github/workflows/github-actions-lockfile-verification.yml@ce7127a8757cf811acd000c1942f3ce5ea144b6c # v1.3.1
