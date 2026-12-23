@@ -45,7 +45,7 @@ updates:
         - "ministryofjustice/actions/*"
     directory: "/"
     groups:
-      ministryofjustice:
+      ministryofjustice-actions:
         patterns:
           - "ministryofjustice/actions/*"
     open-pull-requests-limit: 15
