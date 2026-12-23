@@ -14,4 +14,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ministryofjustice/actions/.github/workflows/dependency-review.yml@ce7127a8757cf811acd000c1942f3ce5ea144b6c # v1.3.1
+    uses: ministryofjustice/actions/.github/workflows/dependency-review.yml@29480772a13addc0ccdac761555da45b607c244a # v1.3.2
