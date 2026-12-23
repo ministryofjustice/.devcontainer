@@ -2,6 +2,8 @@
 #checkov:skip=CKV_DOCKER_3: USER not required - A non-root user is created, and used by VS Code's Remote Containers extension
 # hadolint global ignore=DL3008,DL3013
 
+FROM ghcr.io/jdx/mise:2026.12.15@sha256:a91c955b883f6ea1f24d595685e2e5d5b59e5c664b90fa9145f309e596ce16e2 AS mise
+
 FROM mcr.microsoft.com/devcontainers/base:3.0.11-ubuntu26.04@sha256:32f08d689904c6de7967f9a80b0ae9abc9411aeafbac420ca0adfd10297ac9cf
 
 ARG VERSION="latest" \
@@ -22,6 +24,8 @@ ENV NODE_USE_SYSTEM_CA=1 \
     DEVCONTAINER_VERSION="${VERSION}" \
     DEVCONTAINER_REVISION="${REVISION}"
 
+COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
+COPY --chown=root:root src/etc/mise/config.toml /etc/mise/config.toml
 COPY --chown=root:root --chmod=0644 src/usr/local/share/ca-certificates/moj-root.crt /usr/local/share/ca-certificates/moj-root.crt
 COPY --chown=nobody:nobody --chmod=0755 src/usr/local/bin/devcontainer-image-check /usr/local/bin/devcontainer-image-check
 COPY --chown=nobody:nobody --chmod=0755 src/usr/local/bin/devcontainer-utils /usr/local/bin/devcontainer-utils
@@ -60,7 +64,6 @@ install --directory --owner=vscode --group=vscode /home/vscode/.devcontainer/pro
 
 install --directory --owner=vscode --group=vscode /home/vscode/.dotfiles
 EOF
-
 
 ONBUILD RUN <<EOF
 apt-get update --yes
