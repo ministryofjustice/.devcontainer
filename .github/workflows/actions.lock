@@ -9,7 +9,7 @@ workflows:
         - 'docker/login-action@v4.8.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'docker/setup-qemu-action@v4.4.0'
-        - 'ministryofjustice/actions@v1.3.0'
+        - 'ministryofjustice/actions@v1.3.1'
         - 'slackapi/slack-github-action@v4.1.0'
     '.github/workflows/codeql.yml': []
     '.github/workflows/dependency-review.yml': []
@@ -65,9 +65,9 @@ dependencies:
         commit: 'sha1-ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d'
         owner_id: 1588572
         repo_id: 265601040
-    'ministryofjustice/actions@v1.3.0':
-        ref: 'v1.3.0'
-        commit: 'sha1-2417be0c091cbedf0e4362b5dcef98e16a33e2b6'
+    'ministryofjustice/actions@v1.3.1':
+        ref: 'v1.3.1'
+        commit: 'sha1-ce7127a8757cf811acd000c1942f3ce5ea144b6c'
         owner_id: 2203574
         repo_id: 1408465906
     'slackapi/slack-github-action@v4.1.0':
