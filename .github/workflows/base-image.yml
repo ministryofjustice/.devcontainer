@@ -122,7 +122,7 @@ jobs:
 
       - name: Set Up Container Structure Test
         id: setup_container_structure_test
-        uses: ministryofjustice/actions/setup-container-structure-test@v1.3.0
+        uses: ministryofjustice/actions/setup-container-structure-test@v1.3.1
 
       - name: Set Up QEMU
         id: setup_qemu
